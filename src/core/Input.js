@@ -22,7 +22,11 @@ export class Input {
 
 		} );
 		window.addEventListener( 'keyup', ( e ) => this.keys.delete( e.code ) );
-		window.addEventListener( 'blur', () => this.keys.clear() );
+		window.addEventListener( 'blur', () => {
+			this.keys.clear();
+			this.mouseDown = false;
+			this.rightDown = false;
+		} );
 
 		dom.addEventListener( 'mousedown', ( e ) => {
 
