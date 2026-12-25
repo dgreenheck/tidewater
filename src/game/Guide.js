@@ -100,6 +100,16 @@ const CARDS = [
 	},
 ];
 
+const PHONE_TIPS = {
+	rodOut: 'Hold <b>Cast</b> to wind up, then release. Try deeper water, around the pier or over the reef.',
+	nibble: 'Wait for the bobber to be <b>pulled under</b>, then tap Strike.',
+	fishOn: 'Hold <b>Reel</b>. When the tension needle nears the red, let go until it settles.',
+	boat: 'Use <b>Interact</b> to board, then again by the wheel. Steer and throttle with the left stick.',
+	caught: 'Select opens your cooler. Sell your catch to <b>Joe</b> at the fish stand by the pier.',
+	joe: 'Use <b>Interact</b> to sell fish to Joe.',
+	marta: 'Use <b>Interact</b> to see upgrades and diesel.',
+};
+
 const TIPS = {
 	rodOut: 'Hold the <b>left mouse button</b> to wind up and release to cast. Try deeper water, around the pier or over the reef.',
 	nibble: 'The bobber is dipping: something is <b>nibbling</b>. Wait until it is <b>pulled under</b>, then click to strike.',
@@ -237,6 +247,19 @@ export class Guide {
 		this.eyebrow.textContent = c.eyebrow;
 		this.title.textContent = c.title;
 		this.body.innerHTML = c.body;
+		if ( this.game.app.input?.phone && i === 1 ) this.body.innerHTML = `
+			<div class="gm-guide-list">
+				${ row( k( 'Rod' ), 'Take out the rod on foot or on deck' ) }
+				${ row( k( 'Cast' ), 'Hold to wind up, release to cast' ) }
+				${ row( k( 'Strike' ), 'Tap when the bobber is pulled under' ) }
+				${ row( k( 'Reel' ), 'Hold to reel. Let go when the tension turns red' ) }
+				${ row( k( 'Retrieve' ), 'Reel an empty line back in' ) }
+				${ row( k( 'Select' ), 'Your cooler and fish log' ) }
+			</div>`;
+		if ( this.game.app.input?.phone && i === 2 ) this.body.querySelector( '.gm-guide-list' ).innerHTML = `
+			${ row( k( 'Sticks' ), 'Move with the left stick, look with the right' ) }
+			${ row( k( 'Interact' ), 'Board, take the helm or talk to Joe and Marta' ) }
+			${ row( k( 'Start' ), 'Controls and phone connection' ) }`;
 		this.dots.forEach( ( d, j ) => d.classList.toggle( 'is-on', j === i ) );
 		this.nextBtn.textContent = i === CARDS.length - 1 ? 'Let\'s fish' : 'Next';
 		if ( this.minimap ) this.minimap.highlight( i === CARDS.length - 1 ? [ 'joe', 'marta' ] : [] );
@@ -368,7 +391,7 @@ export class Guide {
 			this._current = id;
 			this.seen[ id ] = true;
 			this._save();
-			this.coachText.innerHTML = TIPS[ id ];
+			this.coachText.innerHTML = ( app.input?.phone && PHONE_TIPS[ id ] ) || TIPS[ id ];
 			this.coach.classList.add( 'is-on' );
 			this._coachT = 7.5;
 

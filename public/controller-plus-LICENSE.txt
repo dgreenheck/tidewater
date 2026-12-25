@@ -1,0 +1,52 @@
+# Controller+ SDK Integration License, version 0.1
+
+Copyright 2026 All Blue LLC.
+
+This source-available license covers the original SDK and integration code published by All Blue LLC, the licensor. All Blue LLC may publish later versions of this license; the version included with a copy of the SDK applies to that copy. Third-party files remain under their stated licenses.
+
+## Permitted integration
+
+All Blue LLC permits you, without a license fee, to inspect, use, copy, modify and incorporate the SDK into games, including commercial games, and to distribute the SDK and your modifications as part of those games and their development tools. You may build adapters, controller layouts, private player interfaces and other extensions needed for legitimate game integration. Keep this license and existing copyright notices with copies of the SDK. You do not have to disclose unrelated game source code.
+
+## Personal use and contributions
+
+You may study, test and modify the SDK for personal noncommercial purposes and contribute changes to the project. Good-faith security research, private vulnerability reports, interoperability testing and authorized integration work are permitted. This license does not require your game to use Controller+'s hosted service.
+
+## Prohibited uses
+
+You must not use the SDK to knowingly harm players outside the game's disclosed and consented gameplay, including distributing malware, stealing credentials, covertly collecting private information or gaining unauthorized access to a player's device.
+
+You must not use the SDK to bypass authorization or purchase verification in official Controller+ clients or services, inject unauthorized code into those clients, disrupt their operation, or alter other people's clients without their authorization. This does not prohibit ordinary supported integration, personal modifications permitted by the client's own license, or the good-faith research described above.
+
+The commercial permission in this license is for game integration. It does not grant rights to repackage Controller+'s mobile or desktop app code as a competing standalone controller product, nor does it grant any rights to the private website, hosted server implementation, trademarks or store accounts. App code is governed by its own license.
+
+## Other terms
+
+Modifications distributed with the SDK must preserve these permissions and restrictions for the SDK portion. No trademark endorsement is granted. Rights not expressly granted are reserved. Material violations terminate the permissions granted here; good-faith reports and ordinary integration errors do not by themselves constitute malicious use.
+
+To the extent allowed by law, the SDK is supplied without warranty, and its authors are not liable for claims or losses arising from its use. No compatibility, security, availability or store-approval guarantee is made.
+
+## js-sha256
+
+Copyright (c) 2014-2026 Chen, Yi-Cyuan
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

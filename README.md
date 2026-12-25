@@ -94,6 +94,12 @@ breach. It runs directly on WebGPU and WGSL with its own small rendering engine,
 | P | Photo mode |
 | F1 or ? | All controls |
 
+### Phone
+
+Choose **Play with phone** on the opening screen or in Controls (F1). **Connect** uses the
+external Controller+ relay. Scan the invitation with a phone camera, join in the browser and
+tap **Explore**. [Phone controls, privacy and disabling the relay](docs/phone-controls.md).
+
 ### Fishing
 
 Walk the deck of the boat while it drifts, or fish from the pier and the beach. Cast, wait for the bobber

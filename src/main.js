@@ -1,4 +1,5 @@
 import './core/BenchSeed.js';
+import { PhoneController } from './ui/PhoneController.js';
 import { App } from './App.js';
 import { UI } from './ui/UI.js';
 import { AppUI } from './ui/AppUI.js';
@@ -32,9 +33,10 @@ app.init( ( p, text, until ) => ui.setLoading( p, text, until ) ).then( async ()
 		if ( app.qs.has( 'shots' ) ) window.__job = window.__bench.shots( app.qs.get( 'shots' ).split( ',' ), { tag: app.qs.get( 'tag' ) || 'shot', dt: Number( app.qs.get( 'dt' ) ) || 0, seq: Number( app.qs.get( 'seq' ) ) || 1, every: Number( app.qs.get( 'every' ) ) || 1 } );
 
 	} else app.start();
-	ui.showStartOverlay( () => {
+	if ( import.meta.env.VITE_PHONE !== 'off' ) app.phone = new PhoneController( app, ui );
+	ui.showStartOverlay( ( phone ) => {
 
-		app.input.requestLock();
+		if ( ! phone ) app.input.requestLock();
 		if ( app.audio ) app.audio.resume();
 
 	} );

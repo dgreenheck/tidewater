@@ -3173,7 +3173,9 @@ export class UI {
 
 			const go = ( e ) => {
 
-				if ( e.type === 'keydown' ) {
+				if ( e?.target.closest?.( '.tw-phone' ) ) return;
+
+				if ( e?.type === 'keydown' ) {
 
 					if ( e.key !== 'Enter' && e.code !== 'Space' ) return;
 					e.preventDefault();
@@ -3196,11 +3198,13 @@ export class UI {
 				}, 700 );
 				this._overUI = false;
 				this._activity();
-				callHook( onStart );
+				this.startPhone = null;
+				callHook( onStart, ! e );
 				resolve();
 
 			};
 
+			this.startPhone = () => go();
 			el.addEventListener( 'click', go );
 			window.addEventListener( 'keydown', go, true );
 
