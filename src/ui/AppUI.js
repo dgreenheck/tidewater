@@ -267,8 +267,21 @@ export class AppUI {
 		const mode = p.mode === 'boat' ? `Boat · ${ p.camMode === 'first' ? '1st' : '3rd' } person`
 			: p.mode === 'deck' ? 'On deck'
 			: p.mode === 'swim' ? ( app.camera.position.y < ( app.cameraWaterHeight ?? 0 ) - 0.3 ? 'Diving' : 'Swimming' ) : 'Walking';
-		ui.setMode( mode );
-		if ( p.prompt ) ui.setPrompt( p.prompt.key, p.prompt.text );
+		ui.setMode( app.input.phone ? mode + ' · P1 Phone' : mode );
+		if ( p.prompt && app.input.phone ) {
+
+			const { key, text } = p.prompt;
+			const rod = app.game.rod;
+			if ( key === 'E' && p.mode === 'boat' ) ui.setPrompt( 'Leave', 'Stand up · Camera changes view' );
+			else if ( key === 'E' && rod.equipped ) ui.setPrompt( 'Put away', 'Stow the rod to interact' );
+			else if ( key === 'E' ) ui.setPrompt( 'Interact', text );
+			else if ( key === 'R' ) ui.setPrompt( 'Rod', text );
+			else if ( key === 'LMB' && rod.state === 'idle' ) ui.setPrompt( 'Cast', 'Hold to wind up, release to cast · Put away to stow' );
+			else if ( key === 'LMB' ) ui.setPrompt( app.game.fight ? 'Reel' : rod.state === 'windup' ? 'Cast' : 'Strike', text );
+			else if ( key === 'RMB' ) ui.setPrompt( 'Retrieve', rod.state === 'retrieving' ? text : 'Wait for a bite or reel the line in' );
+			else ui.setPrompt( key, text );
+
+		} else if ( p.prompt ) ui.setPrompt( p.prompt.key, p.prompt.text );
 		else ui.setPrompt( null );
 
 		const b = app.boatCtl;

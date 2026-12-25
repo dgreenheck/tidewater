@@ -70,14 +70,14 @@ export class Input {
 
 	down( code ) {
 
-		return this.enabled && this.keys.has( code );
+		return this.enabled && ( this.keys.has( code ) || !! this.phone?.keys.has( code ) );
 
 	}
 
 	// true once per physical key press
 	hit( code ) {
 
-		return this.enabled && this.pressed.has( code );
+		return this.enabled && ( this.pressed.has( code ) || !! this.phone?.pressed.has( code ) );
 
 	}
 
@@ -101,6 +101,7 @@ export class Input {
 	endFrame() {
 
 		this.pressed.clear();
+		this.phone?.endFrame();
 
 	}
 

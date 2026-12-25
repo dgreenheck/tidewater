@@ -740,12 +740,20 @@ export class Player {
 
 		}
 
+		const forward = inp.down( 'ShiftLeft' ) ? 1 : 0.7;
 		let throttle = 0;
-		if ( inp.down( 'KeyW' ) ) throttle = inp.down( 'ShiftLeft' ) ? 1 : 0.7;
+		if ( inp.down( 'KeyW' ) ) throttle = forward;
 		if ( inp.down( 'KeyS' ) ) throttle = - 0.6;
 		let steer = 0;
 		if ( inp.down( 'KeyA' ) ) steer += 1;
 		if ( inp.down( 'KeyD' ) ) steer -= 1;
+		const helm = inp.enabled && inp.phone?.helm;
+		if ( helm ) {
+
+			if ( ! throttle ) throttle = helm.forward * ( helm.forward < 0 ? 0.6 : forward );
+			if ( ! steer ) steer = helm.steer;
+
+		}
 		b.setInput( throttle, steer, dt );
 		this.prompt = { key: 'E', text: 'Leave helm   ·   V  camera' };
 

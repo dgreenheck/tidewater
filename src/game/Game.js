@@ -48,6 +48,7 @@ export class Game {
 		this.hud = null;
 		this.fight = null; // CatchMinigame while a fish is on
 		this.bite = null; // { phase: 'wait' | 'nibble' | 'take', t, nibbles, species, kg }
+		this.phoneCast = null;
 		this._lmb = false;
 		this._rmb = false;
 		this._hookedSpecies = null;
@@ -159,7 +160,8 @@ export class Game {
 
 			rod.equip( ! rod.equipped );
 			if ( ! rod.equipped ) this.cancelLine();
-			this.toast( rod.equipped ? 'Rod out · hold left mouse to cast' : 'Rod away', 1600 );
+			const hint = inp.phone ? 'Rod out · hold Cast, then release' : 'Rod out · hold left mouse to cast';
+			this.toast( rod.equipped ? hint : 'Rod away', 1600 );
 
 		}
 
@@ -186,28 +188,43 @@ export class Game {
 		this._rmb = rmb;
 		const panelOpen = this.hud && ( this.hud.invOpen || this.hud.standOpen );
 
+		// A socket can close just after the phone sends neutral. Keep the cast
+		// tied to its original press through the flick, until the bobber leaves.
+		if ( rod.state !== 'windup' && rod.state !== 'flick' ) this.phoneCast = null;
+		if ( this.phoneCast && ( panelOpen || ! inp.enabled || inp.phone?.cast !== this.phoneCast ) ) {
+
+			rod.setState( 'idle' );
+			this.phoneCast = null;
+
+		}
+
 		if ( rod.equipped && ! panelOpen ) {
 
-			if ( rod.state === 'idle' && lDown ) rod.startWindup();
-			else if ( rod.state === 'windup' && lUp ) rod.release();
+			if ( rod.state === 'idle' && ( lDown || inp.hit( 'Cast' ) ) ) {
+
+				rod.startWindup();
+				this.phoneCast = lDown ? null : inp.phone.cast;
+
+			}
+			if ( rod.state === 'windup' && ( this.phoneCast ? this.phoneCast.released : lUp ) ) rod.release();
 			else if ( rod.state === 'floating' ) {
 
-				if ( lDown ) this.strike();
-				else if ( rDown ) {
+				if ( lDown || inp.hit( 'Strike' ) ) this.strike();
+				else if ( rDown || inp.hit( 'Retrieve' ) ) {
 
 					rod.retrieve();
 					this.bite = null;
 
 				}
 
-			} else if ( rod.state === 'flying' && rDown ) rod.retrieve();
+			} else if ( rod.state === 'flying' && ( rDown || inp.hit( 'Retrieve' ) ) ) rod.retrieve();
 
 		}
 
 		// bites and the fight
 		if ( rod.state === 'floating' ) this.updateBite( dt );
 		else if ( ! this.fight ) rod.dip = Math.max( 0, rod.dip - dt * 4 );
-		if ( this.fight ) this.updateFight( dt, lmb && ! panelOpen );
+		if ( this.fight ) this.updateFight( dt, ( lmb || inp.down( 'Reel' ) || inp.down( 'Strike' ) ) && ! panelOpen );
 
 		rod.update( dt, { visible: can, fight: this.fight } );
 		// the landed fish hangs on the end of the line, turned to face you, then goes in the cooler. With

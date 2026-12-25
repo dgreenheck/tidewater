@@ -320,6 +320,7 @@ export class GameHUD {
 		}
 
 		const c = this.catchCard;
+		const next = this.game.app.input?.phone ? 'Tap Continue on your phone' : '<kbd>Click</kbd> or <kbd>E</kbd> to continue';
 		c.style.setProperty( '--gm-catch-ms', `${ ms }ms` );
 		c.innerHTML = `
 			<div class="gm-catch-top">
@@ -335,7 +336,7 @@ export class GameHUD {
 					<div class="gm-stat is-value"><span>Value</span><b>$${ info.value }</b><i>${ info.kept ? 'in the cooler' : 'let go' }</i></div>
 				</div>
 				${ note }
-				<div class="gm-catch-foot"><kbd>Click</kbd> or <kbd>E</kbd> to continue<span class="gm-catch-timer"><span></span></span></div>
+				<div class="gm-catch-foot">${ next }<span class="gm-catch-timer"><span></span></span></div>
 			</div>`;
 		// restart the entrance even when a card is already up
 		c.classList.remove( 'is-on' );

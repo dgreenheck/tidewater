@@ -5,9 +5,10 @@
     "dev": "vite --host 127.0.0.1 --port 5189",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/game-logic.mjs && node test/engine-smoke.mjs"
+    "test": "node test/game-logic.mjs && node test/phone.mjs && node test/engine-smoke.mjs"
   },
   "devDependencies": {
+    "@controller-plus/sdk": "https://codeload.github.com/controller-plus/sdk/tar.gz/e0f534255a4457a3ae4babc0a3939e61003eb775",
     "vite": "^8.3.0",
     "webgpu": "^0.6.1"
   },

@@ -2608,3 +2608,23 @@ body {
 	}
 
 }
+
+.tw-phone-dialog {
+	margin: auto;
+	width: min(420px, 92vw);
+	max-height: 94vh;
+	overflow: auto;
+	padding: var(--tw-5);
+	border-radius: var(--tw-r-lg);
+	background-color: #10262c;
+	color: var(--tw-ink);
+	text-align: center;
+}
+
+.tw-phone-dialog::backdrop { background: rgba(3, 12, 20, .56); }
+.tw-phone-dialog h2 { color: var(--tw-aqua); }
+.tw-phone-dialog p { margin: var(--tw-3) 0; line-height: 1.5; }
+.tw-phone-dialog img { background: white; padding: 14px; max-width: 100%; height: auto; }
+.tw-phone-dialog strong { display: block; margin: var(--tw-2); font: 600 22px var(--tw-mono); letter-spacing: .16em; }
+.tw-phone-dialog button:last-child { color: var(--tw-ink); padding: var(--tw-3); }
+.tw-help-head .tw-phone { height: 34px; font-size: var(--tw-fs-sm); }
